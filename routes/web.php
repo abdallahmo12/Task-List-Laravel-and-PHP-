@@ -15,7 +15,7 @@ class Task {
     ) {
     }
 }
-// array of Data
+// array of Objects Tasks Data
 $tasks = [new Task(
     1,
     "Learn PHP",
@@ -43,6 +43,7 @@ $tasks = [new Task(
 )];
 // Routes
 Route::get('/', function () {
+    // return "<h1>Welcome to Laravel</h1>";
     return redirect()->route('tasks.list');
 });
 Route::get('/tasks', function () use ($tasks) {
