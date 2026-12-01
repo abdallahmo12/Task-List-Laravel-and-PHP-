@@ -46,21 +46,21 @@ Route::get('/', function () {
     // return "<h1>Welcome to Laravel</h1>";
     return redirect()->route('tasks.list');
 });
-Route::get('/tasks', function () use ($tasks) {
+Route::get('/tasks', function ()  {
     return view('tasksList' , [
-        'tasks' => $tasks,
+        'tasks' => \App\Models\Task::all(),
     ]);
 })->name('tasks.list');
 
-Route::get('/task/{id}' , function ($id) use ($tasks) {
+Route::get('/task/{id}' , function ($id) {
     // $task = collect($tasks)->first(function ($task) use ($id) {
     //     return $task->id == $id;
     // });
-    $task = collect($tasks)->firstWhere('id' , $id);
-    if(!$task){
-        abort(Response::HTTP_NOT_FOUND);
-    }
-    return view('taskDetails' , ['task' => $task]);
+    // $task = collect($tasks)->firstWhere('id' , $id);
+    // if(!$task){
+    //     abort(Response::HTTP_NOT_FOUND);
+    // }
+    return view('taskDetails' , ['task' => \App\Models\Task::findorFail($id)]);
 })->name('tasks.show');
 
 Route::get('/learn', function () {
