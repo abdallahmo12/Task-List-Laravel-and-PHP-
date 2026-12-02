@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title' , $task->title);
+@section('title' , $task->title)
 
 @section('content')
 
@@ -12,5 +12,11 @@
 
     <p>{{ $task->createdAt }} </p>
     <p>{{ $task->updatedAt }} </p>
+
+    <div>
+        <a href="{{ route('tasks.edit' , ['id' => $task->id ]) }}">
+            Edit Task Details
+        </a>
+    </div>
 
 @endsection

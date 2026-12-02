@@ -18,7 +18,7 @@ Route::view('/tasks/create' , 'create')->name('tasks.create');
 
 Route::post('/tasks' , function (Request $request) {
 
-    $data = request()->validate([
+    $data = $request->validate([
         'title' => 'required|string|max:255',
         'description' => 'required|string|max:255',
         'long_description' => 'nullable|string|max:1000',
@@ -37,6 +37,28 @@ Route::post('/tasks' , function (Request $request) {
 Route::get('/tasks/{id}' , function ($id) {
     return view('taskDetails' , ['task' => Task::findorFail($id)]);
 })->name('tasks.show');
+
+Route::get('/tasks/{id}/edit' , function ($id) {
+    return view('taskEdit' , ['task' => Task::findorFail($id)]);
+})->name('tasks.edit');
+
+Route::put('/tasks/{id}' , function (Request $request, $id) {
+
+    $data = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string|max:255',
+        'long_description' => 'nullable|string|max:1000',
+    ]);
+
+    $task = Task::findOrFail($id);
+    $task->title = $data['title'];
+    $task->description = $data['description'];
+    $task->long_description = $data['long_description'] ?? null;
+    $task->save();
+
+    return redirect()->route('tasks.show', ['id' => $task->id])
+    ->with('success', 'Task updated successfully!');
+})->name('tasks.update');
 
 Route::get('/learn', function () {
     return "Learn PHP and Laravel";
